@@ -126,6 +126,7 @@ const ITEM_NAMES: Record<number, string> = {
   10018: 'OG Reward',
   10019: 'Claw Mac Mini',
   10020: 'PROMPTED',
+  10023: 'X-MAS 26 Floppy',
   10021: 'FREE TIER',
   [ZOMBIE_FLOPPY_ID]: 'ZOMBIE',
   // Achievements (ZEROadventure II badges)
