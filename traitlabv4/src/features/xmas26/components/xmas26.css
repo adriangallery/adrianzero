@@ -1,0 +1,376 @@
+/* $ZERO X-MAS 26 (/xmas26) — Home Alone night. Scoped under .x26-root. */
+.x26-root {
+  --x26-night: #0b1030;
+  --x26-night-2: #161c4a;
+  --x26-red: #d61e24;
+  --x26-red-d: #6e0a12;
+  --x26-green: #1f8a46;
+  --x26-gold: #ffce48;
+  --x26-snow: #f0f4ff;
+  --x26-ice: #b2c0de;
+  --x26-line: #2c3570;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 206, 72, 0.10), transparent 70%),
+    linear-gradient(to bottom, var(--x26-night), var(--x26-night-2) 70%, #1d2457);
+  color: var(--x26-snow);
+  font-family: var(--font-ui);
+  padding-bottom: 56px; /* room for the snow pile */
+}
+
+.x26-pixel {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* the snow sits on top of everything but never steals a tap */
+.x26-snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+  image-rendering: pixelated;
+}
+
+/* string of Christmas lights along the top, 4 colours stepping */
+.x26-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-image:
+    radial-gradient(circle at 12px 8px, #ff3c3c 4px, transparent 5px),
+    radial-gradient(circle at 36px 8px, #46dc5a 4px, transparent 5px),
+    radial-gradient(circle at 60px 8px, #ffce48 4px, transparent 5px),
+    radial-gradient(circle at 84px 8px, #508cff 4px, transparent 5px),
+    linear-gradient(#1a1a1a, #1a1a1a);
+  background-size: 96px 14px, 96px 14px, 96px 14px, 96px 14px, 100% 2px;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 2px;
+  animation: x26-blink-lights 2.4s steps(1) infinite;
+}
+@keyframes x26-blink-lights {
+  0% { filter: none; }
+  50% { filter: hue-rotate(90deg) brightness(1.15); }
+}
+
+/* ---------- hero ---------- */
+.x26-hero {
+  position: relative;
+  text-align: center;
+  padding: 48px 16px 8px;
+}
+.x26-kicker {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--x26-gold);
+  text-transform: uppercase;
+}
+.x26-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 13vw, 128px);
+  line-height: 1;
+  color: var(--x26-red);
+  text-shadow: 4px 4px 0 var(--x26-red-d), 0 -5px 0 var(--x26-snow);
+}
+.x26-title-26 {
+  display: inline-block;
+  font-size: 1.35em;
+  transform: rotate(-4deg);
+  color: var(--x26-red);
+}
+.x26-sub {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 3.2vw, 22px);
+  letter-spacing: 0.12em;
+  color: var(--x26-gold);
+  text-shadow: 2px 2px 0 #000;
+}
+.x26-lede {
+  max-width: 34rem;
+  margin: 16px auto 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--x26-ice);
+}
+
+/* ---------- layout ---------- */
+.x26-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.x26-stage {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .x26-stage { grid-template-columns: 1.15fr 1fr; gap: 40px; }
+}
+.x26-floppy-frame {
+  position: relative;
+  padding: 10px;
+  border: 4px solid var(--x26-red);
+  background: #000;
+  box-shadow: 0 0 0 4px var(--x26-snow), 8px 8px 0 4px var(--x26-red-d);
+}
+.x26-floppy {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.x26-panel {
+  border: 3px solid var(--x26-line);
+  background: rgba(5, 8, 28, 0.82);
+  padding: 20px;
+}
+.x26-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 2.6vw, 16px);
+  line-height: 1.6;
+  color: var(--x26-gold);
+}
+.x26-center { text-align: center; }
+.x26-p {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--x26-ice);
+}
+.x26-small {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--x26-ice);
+}
+.x26-gold { color: var(--x26-gold); }
+.x26-blink { animation: x26-blink 1s steps(1) infinite; }
+@keyframes x26-blink { 50% { color: var(--x26-red); } }
+
+/* ---------- countdown ---------- */
+.x26-clock {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.x26-clock-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 8px;
+  background: var(--x26-red);
+  border-bottom: 4px solid var(--x26-red-d);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.25);
+}
+.x26-clock-num {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 6vw, 34px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--x26-snow);
+}
+.x26-clock-lbl {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: #ffd9d9;
+}
+.x26-bar {
+  margin-top: 12px;
+  height: 12px;
+  border: 2px solid var(--x26-line);
+  background: #000;
+}
+.x26-bar > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--x26-red) 0 8px, var(--x26-snow) 8px 16px);
+}
+
+.x26-price {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 17px;
+}
+.x26-price li::before { content: '★ '; color: var(--x26-gold); }
+.x26-price b { color: var(--x26-snow); }
+
+.x26-btn {
+  margin-top: 18px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--x26-green);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(11px, 3vw, 14px);
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 -5px 0 #0f5a2c, inset 0 3px 0 rgba(255, 255, 255, 0.25), 0 0 0 3px #000;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.x26-btn:hover:not(:disabled) { background: #25a253; }
+.x26-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -2px 0 #0f5a2c, 0 0 0 3px #000; }
+.x26-btn:focus-visible { outline: 3px solid var(--x26-gold); outline-offset: 3px; }
+.x26-btn:disabled {
+  cursor: not-allowed;
+  background: #2a2f55;
+  color: var(--x26-ice);
+  box-shadow: inset 0 -5px 0 #1a1e3c, 0 0 0 3px #000;
+}
+
+.x26-mine {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.x26-mine > div { border: 2px solid var(--x26-line); padding: 8px 4px; }
+.x26-mine dt { font-size: 12px; color: var(--x26-ice); }
+.x26-mine dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 18px; }
+.x26-link {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--x26-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- art by ---------- */
+.x26-artby {
+  text-align: center;
+  padding: 28px 12px;
+  border-top: 4px dashed var(--x26-red);
+  border-bottom: 4px dashed var(--x26-red);
+}
+.x26-artby-pre {
+  font-family: var(--font-display);
+  font-size: clamp(10px, 2.4vw, 14px);
+  letter-spacing: 0.2em;
+  color: var(--x26-ice);
+}
+.x26-artby-name {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 8vw, 72px);
+  line-height: 1.1;
+  color: var(--x26-gold);
+  text-shadow: 4px 4px 0 var(--x26-red-d);
+  word-break: break-word;
+}
+.x26-artby-name:hover { color: var(--x26-snow); }
+.x26-artby-post { margin-top: 12px; font-size: 18px; color: var(--x26-snow); }
+.x26-artby-post span { color: var(--x26-red); }
+
+/* ---------- 1:1 shelf (VHS boxes, ZEROmovies style) ---------- */
+.x26-shelf {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (min-width: 900px) { .x26-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
+.x26-card {
+  margin: 0;
+  background: #000;
+  border: 3px solid var(--x26-snow);
+  box-shadow: 6px 6px 0 var(--x26-red-d);
+  transition: transform 0.15s steps(2);
+}
+.x26-card:hover { transform: translate(-2px, -4px) rotate(-1deg); }
+.x26-card-art { position: relative; aspect-ratio: 1; }
+.x26-card-art img { display: block; width: 100%; height: 100%; }
+.x26-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 6px;
+  background: var(--x26-red);
+  font-family: var(--font-display);
+  font-size: 8px;
+  color: #fff;
+}
+.x26-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-top: 3px solid var(--x26-snow);
+  background: var(--x26-red-d);
+}
+.x26-card figcaption b { font-family: var(--font-display); font-size: 12px; color: var(--x26-gold); }
+.x26-card figcaption span { font-size: 14px; line-height: 1.3; color: var(--x26-snow); }
+.x26-card-mystery .x26-card-art,
+.x26-trait.x26-card-mystery {
+  background: repeating-linear-gradient(45deg, #0d1236 0 10px, #121948 10px 20px);
+}
+.x26-qq {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 7vw, 48px);
+  color: var(--x26-line);
+  text-shadow: 2px 2px 0 #000;
+}
+.x26-qq-sm { position: static; height: 96px; font-size: 40px; }
+
+/* ---------- rules ---------- */
+.x26-rules ol { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 8px; font-size: 17px; line-height: 1.45; }
+.x26-rules b { color: var(--x26-gold); }
+
+/* ---------- traits ---------- */
+.x26-traits {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 640px) { .x26-traits { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.x26-trait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 2px solid var(--x26-line);
+  background: rgba(5, 8, 28, 0.82);
+  text-align: center;
+}
+.x26-trait img { width: 96px; height: 96px; }
+.x26-trait b { font-size: 15px; }
+.x26-trait span { font-size: 12px; color: var(--x26-ice); }
+
+.x26-foot { text-align: center; padding-top: 8px; }
+.x26-quote { font-family: var(--font-display); font-size: clamp(11px, 2.6vw, 15px); line-height: 1.7; color: var(--x26-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .x26-lights, .x26-blink { animation: none; }
+  .x26-card { transition: none; }
+}

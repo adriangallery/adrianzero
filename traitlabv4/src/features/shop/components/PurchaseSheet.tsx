@@ -33,6 +33,9 @@ export interface PurchaseSheetProps {
   onPurchased?: () => void;
   /** Cantidad con la que abre la hoja (p. ej. el floppy ZOMBIE de /zombie elige 1–5 antes). */
   initialQty?: number;
+  /** Abrir en «usar mis gratis» si a la wallet le quedan, aunque el ítem también tenga precio
+   *  (floppy X-MAS 26: 3 gratis y luego 1.000 $ZERO). */
+  preferFree?: boolean;
 }
 
 type Step = 'idle' | 'approving' | 'buying' | 'done';
@@ -50,7 +53,7 @@ function afterPurchasePath(item: ShopItem): { label: string; to: string } {
   return { label: 'Equip it in TraitLab', to: '/traitlab' };
 }
 
-export function PurchaseSheet({ item, open, onOpenChange, onPurchased, initialQty = 1 }: PurchaseSheetProps) {
+export function PurchaseSheet({ item, open, onOpenChange, onPurchased, initialQty = 1, preferFree = false }: PurchaseSheetProps) {
   const navigate = useNavigate();
   const notifications = useNotifications();
   const { isConnected } = useAccount();
@@ -73,8 +76,8 @@ export function PurchaseSheet({ item, open, onOpenChange, onPurchased, initialQt
   useEffect(() => {
     if (!open) return;
     setPaymentToken(defaultToken);
-    setQty(Math.max(1, Math.floor(initialQty)));
-    setUseFree(freeOnly && !!item && item.freeRemaining > 0);
+    setQty(Math.max(1, Math.floor(preferFree && item && item.freeRemaining > 0 ? Math.min(initialQty, item.freeRemaining) : initialQty)));
+    setUseFree((freeOnly || preferFree) && !!item && item.freeRemaining > 0);
     setStep('idle');
     approval.resetApprove();
     purchase.reset();

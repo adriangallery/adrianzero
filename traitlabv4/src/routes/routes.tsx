@@ -131,6 +131,12 @@ const ZombieModule = lazy(() =>
   }))
 );
 
+const Xmas26Module = lazy(() =>
+  import('@/features/xmas26/components/Xmas26Module').then((m) => ({
+    default: m.Xmas26Module,
+  }))
+);
+
 const UiKitModule = lazy(() =>
   import('@/features/uikit/components/UiKitModule').then((m) => ({
     default: m.UiKitModule,
@@ -185,6 +191,7 @@ export const routes: RouteObject[] = [
   { path: '/about', element: <WhatIsItModule /> },
   // AZombie builder + free mint (27-oct-2026). Replaces the old /shooter.
   { path: '/zombie', element: <ZombieModule /> },
+  { path: '/xmas26', element: <Xmas26Module /> },
 
   // ─── Link-only (not in menu) ─────────────────────────────────────────────
   { path: '/gumball', element: <GumballModule /> },
