@@ -7,9 +7,12 @@
  * its own snow height; flakes land on it, slide off steep edges and, when the
  * pile is full, it slowly melts so it never covers the page.
  *
- * Elements marked `data-snow-ledge` (the title glyphs) also catch snow: a thin
- * pile sits on the top of each glyph and follows it when the page scrolls.
- * `data-snow-tilt="-4"` matches a parent rotated by -4deg.
+ * Elements marked `data-snow-ledge` (the title glyphs) also catch snow. The
+ * real outline of each glyph is rasterised once in an offscreen canvas (top
+ * pixel per column), and anchored on the page with a 0×0 `.x26-snow-base`
+ * marker that sits on the glyph's baseline: no font-metric guessing, so it
+ * lands on the letter in every browser. `data-snow-tilt="-4"` = parent rotated.
+ * A full letter lets flakes through, so the floor keeps getting snow.
  */
 
 import { useEffect, useRef } from 'react';
@@ -18,16 +21,17 @@ const PX = 4;
 const MAX_PILE = 9; // in snow pixels (= 36 CSS px)
 const FRAME_MS = 33;
 const LEDGE_MAX = 3; // snow on the letters, in snow pixels
-const LEDGE_CATCH = 0.85; // share of flakes that stick when they hit a letter
+const LEDGE_CATCH = 0.7; // share of flakes that stick when they hit a letter
+const CAP_SHADOW = 5; // CSS px: the title's white text-shadow cap sits above the glyph
 
 interface Ledge {
   el: HTMLElement;
-  pile: Float32Array;
-  inset: number; // CSS px from the box top to the top of the glyph
-  slope: number; // tan(tilt)
+  base: HTMLElement;
+  pts: { x: number; y: number }[]; // glyph top outline, CSS px from the baseline marker
   x0: number;
   len: number;
-  top: number; // snow px, at x0
+  tops: Float32Array; // snow px per column, NaN = no glyph there
+  pile: Float32Array;
 }
 
 interface Flake {
@@ -52,51 +56,100 @@ export function PixelSnow() {
     let pile = new Float32Array(0);
     let flakes: Flake[] = [];
     let ledges: Ledge[] = [];
-    const measure = document.createElement('canvas').getContext('2d');
+    const raster = document.createElement('canvas');
+    const rctx = raster.getContext('2d', { willReadFrequently: true });
 
-    // the glyph top inside its inline box (Press Start 2P leaves room above the caps)
-    const glyphInset = (el: HTMLElement) => {
-      if (!measure) return 0;
+    // top pixel of the glyph in every 1-px column, relative to its baseline end
+    const outline = (el: HTMLElement): { x: number; y: number }[] => {
+      if (!rctx) return [];
       const cs = getComputedStyle(el);
-      measure.font = `${cs.fontSize} ${cs.fontFamily}`;
-      const m = measure.measureText(el.textContent || 'X');
-      const inset = (m.fontBoundingBoxAscent ?? 0) - (m.actualBoundingBoxAscent ?? 0);
-      return Number.isFinite(inset) ? Math.max(0, inset) : 0;
+      const font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      if (document.fonts && !document.fonts.check(font)) return []; // pixel font not in yet
+      const ch = (el.textContent || '').trim();
+      const fs = parseFloat(cs.fontSize) || 16;
+      rctx.font = font;
+      const adv = rctx.measureText(ch).width;
+      const W = Math.ceil(adv) + 2;
+      const H = Math.ceil(fs * 1.6);
+      const baseY = Math.round(fs * 1.25);
+      raster.width = W;
+      raster.height = H;
+      rctx.font = font;
+      rctx.textBaseline = 'alphabetic';
+      rctx.fillStyle = '#000';
+      rctx.fillText(ch, 0, baseY);
+      const data = rctx.getImageData(0, 0, W, H).data;
+      const tilt = (Number(el.dataset.snowTilt) || 0) * (Math.PI / 180);
+      const cos = Math.cos(tilt);
+      const sin = Math.sin(tilt);
+      const pts: { x: number; y: number }[] = [];
+      for (let x = 0; x < W; x++) {
+        for (let y = 0; y < H; y++) {
+          if (data[(y * W + x) * 4 + 3] > 128) {
+            // local point relative to the marker (end of the glyph, on the baseline), then rotate
+            const lx = x + 0.5 - adv;
+            const ly = y - baseY;
+            pts.push({ x: lx * cos - ly * sin, y: lx * sin + ly * cos });
+            break;
+          }
+        }
+      }
+      return pts;
     };
 
     const findLedges = () => {
-      const old = new Map(ledges.map((l) => [l.el, l.pile]));
-      ledges = Array.from(document.querySelectorAll<HTMLElement>('[data-snow-ledge]')).map((el) => ({
-        el,
-        pile: old.get(el) ?? new Float32Array(0),
-        inset: glyphInset(el),
-        slope: Math.tan((Number(el.dataset.snowTilt) || 0) * (Math.PI / 180)),
-        x0: 0,
-        len: 0,
-        top: 0,
-      }));
-    };
-
-    // where each letter is now (it moves with scroll); cheap: a handful of rects
-    const placeLedges = () => {
-      for (const l of ledges) {
-        const r = l.el.getBoundingClientRect();
-        const x0 = Math.round(r.left / PX);
-        const len = Math.max(0, Math.round(r.right / PX) - x0);
-        if (len !== l.pile.length) {
-          const old = l.pile;
-          l.pile = new Float32Array(len);
-          for (let i = 0; i < len; i++) l.pile[i] = old.length ? old[Math.floor((i / len) * old.length)] : 0;
-          if (reduced) l.pile.fill(2);
-        }
-        l.x0 = x0;
-        l.len = len;
-        // for a rotated glyph the box top is its highest corner (see ledgeTop)
-        l.top = (r.top + l.inset) / PX - 1;
+      const old = new Map(ledges.map((l) => [l.el, l]));
+      ledges = [];
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-snow-ledge]'))) {
+        const base = el.querySelector<HTMLElement>('.x26-snow-base');
+        if (!base) continue;
+        const prev = old.get(el);
+        ledges.push({
+          el,
+          base,
+          pts: outline(el),
+          x0: prev?.x0 ?? 0,
+          len: prev?.len ?? 0,
+          tops: prev?.tops ?? new Float32Array(0),
+          pile: prev?.pile ?? new Float32Array(0),
+        });
       }
     };
-    const ledgeTop = (l: Ledge, i: number) =>
-      Math.round(l.top + (l.slope < 0 ? (l.len - 1 - i) * -l.slope : i * l.slope));
+
+    // where each letter is now (it moves with scroll): one rect per letter
+    const placeLedges = () => {
+      for (const l of ledges) {
+        if (!l.pts.length) continue;
+        const m = l.base.getBoundingClientRect();
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (const p of l.pts) {
+          const c = Math.floor((m.left + p.x) / PX);
+          if (c < lo) lo = c;
+          if (c > hi) hi = c;
+        }
+        const len = hi - lo + 1;
+        if (len !== l.len || lo !== l.x0) {
+          const old = l.pile;
+          const shift = lo - l.x0;
+          l.pile = new Float32Array(len);
+          for (let i = 0; i < len; i++) {
+            const j = i + shift;
+            if (j >= 0 && j < old.length) l.pile[i] = old[j];
+          }
+          if (reduced && !old.length) l.pile.fill(2);
+          if (l.tops.length !== len) l.tops = new Float32Array(len);
+        }
+        l.x0 = lo;
+        l.len = len;
+        l.tops.fill(NaN);
+        for (const p of l.pts) {
+          const i = Math.floor((m.left + p.x) / PX) - lo;
+          const y = (m.top + p.y - CAP_SHADOW) / PX;
+          if (!(l.tops[i] <= y)) l.tops[i] = y;
+        }
+      }
+    };
     let raf = 0;
     let last = 0;
     let t = 0;
@@ -154,11 +207,13 @@ export function PixelSnow() {
         for (let i = 0; i < l.len; i++) {
           const ph = Math.floor(l.pile[i]);
           if (ph <= 0) continue;
+          const top = l.tops[i];
+          if (Number.isNaN(top)) continue;
           const x = l.x0 + i;
-          const y = ledgeTop(l, i);
-          if (y < -LEDGE_MAX || y > h || x < 0 || x >= w) continue;
+          const y = Math.round(top);
+          if (y < 0 || y > h + LEDGE_MAX || x < 0 || x >= w) continue;
           ctx.fillStyle = '#f0f4ff';
-          ctx.fillRect(x, y - ph + 1, 1, ph);
+          ctx.fillRect(x, y - ph, 1, ph);
         }
       }
     };
@@ -177,10 +232,11 @@ export function PixelSnow() {
         let landed = false;
         for (const l of ledges) {
           const i = col - l.x0;
-          if (i < 0 || i >= l.len) continue;
-          const surface = ledgeTop(l, i) - Math.floor(l.pile[i]);
+          if (i < 0 || i >= l.len || Number.isNaN(l.tops[i])) continue;
+          if (l.pile[i] >= LEDGE_MAX) continue; // full letter: the flake falls past it
+          const surface = Math.round(l.tops[i]) - Math.floor(l.pile[i]);
           if (prevY < surface && f.y >= surface && Math.random() < LEDGE_CATCH) {
-            if (l.pile[i] < LEDGE_MAX) l.pile[i] += f.big ? 1.5 : 1; // fast: visible in ~1 min
+            l.pile[i] += f.big ? 0.75 : 0.5;
             landed = true;
             break;
           }
@@ -204,12 +260,18 @@ export function PixelSnow() {
       }
       for (const l of ledges) {
         const p = l.pile;
+        const tp = l.tops;
+        // same-height neighbours share their snow; a column whose neighbour is a gap
+        // or a drop is an edge and sheds a little (rounded caps, never a slab)
+        const flat = (a: number, b: number) => Math.abs(Math.round(tp[a]) - Math.round(tp[b])) <= 1;
         for (let i = 0; i < l.len; i++) {
-          if (i > 0 && p[i] - p[i - 1] >= 2) { p[i] -= 0.25; p[i - 1] += 0.25; }
-          else if (i < l.len - 1 && p[i] - p[i + 1] >= 2) { p[i] -= 0.25; p[i + 1] += 0.25; }
+          if (Number.isNaN(tp[i])) { p[i] = 0; continue; }
+          const left = i > 0 && !Number.isNaN(tp[i - 1]) && flat(i, i - 1);
+          const right = i < l.len - 1 && !Number.isNaN(tp[i + 1]) && flat(i, i + 1);
+          if (left && p[i] - p[i - 1] >= 2) { p[i] -= 0.25; p[i - 1] += 0.25; }
+          else if (right && p[i] - p[i + 1] >= 2) { p[i] -= 0.25; p[i + 1] += 0.25; }
+          if (!left || !right) p[i] = Math.max(0, p[i] - 0.004);
         }
-        // the outer columns shed a little: rounded snow caps, never a slab
-        if (l.len > 0) { p[0] = Math.max(0, p[0] - 0.01); p[l.len - 1] = Math.max(0, p[l.len - 1] - 0.01); }
       }
       // once most of the floor is full, melt a little so it keeps moving
       if (full > w * 0.6) for (let x = 0; x < w; x++) pile[x] = Math.max(0, pile[x] - 0.02 - Math.random() * 0.03);

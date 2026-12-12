@@ -83,6 +83,13 @@
   color: var(--x26-red);
   text-shadow: 4px 4px 0 var(--x26-red-d), 0 -5px 0 var(--x26-snow);
 }
+/* 0×0 marker on each title glyph's baseline: PixelSnow anchors the letter snow on it */
+.x26-snow-base {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
 .x26-title-26 {
   display: inline-block;
   font-size: 1.35em;

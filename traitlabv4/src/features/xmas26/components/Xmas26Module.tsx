@@ -145,12 +145,12 @@ export function Xmas26Module() {
         {/* each glyph is a snow ledge: PixelSnow piles flakes on top of it */}
         <h1 className="x26-title" aria-label="X-MAS 26">
           <span aria-hidden="true">
-            <span data-snow-ledge>X</span>-<span data-snow-ledge>M</span>
-            <span data-snow-ledge>A</span>
-            <span data-snow-ledge>S</span>{' '}
+            <span data-snow-ledge>X<i className="x26-snow-base" /></span>-<span data-snow-ledge>M<i className="x26-snow-base" /></span>
+            <span data-snow-ledge>A<i className="x26-snow-base" /></span>
+            <span data-snow-ledge>S<i className="x26-snow-base" /></span>{' '}
             <span className="x26-title-26">
-              <span data-snow-ledge data-snow-tilt="-4">2</span>
-              <span data-snow-ledge data-snow-tilt="-4">6</span>
+              <span data-snow-ledge data-snow-tilt="-4">2<i className="x26-snow-base" /></span>
+              <span data-snow-ledge data-snow-tilt="-4">6<i className="x26-snow-base" /></span>
             </span>
           </span>
         </h1>
