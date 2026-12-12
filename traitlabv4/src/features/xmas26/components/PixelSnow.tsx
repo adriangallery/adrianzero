@@ -18,7 +18,7 @@ const PX = 4;
 const MAX_PILE = 9; // in snow pixels (= 36 CSS px)
 const FRAME_MS = 33;
 const LEDGE_MAX = 3; // snow on the letters, in snow pixels
-const LEDGE_CATCH = 0.6; // share of flakes that stick when they hit a letter
+const LEDGE_CATCH = 0.85; // share of flakes that stick when they hit a letter
 
 interface Ledge {
   el: HTMLElement;
@@ -180,7 +180,7 @@ export function PixelSnow() {
           if (i < 0 || i >= l.len) continue;
           const surface = ledgeTop(l, i) - Math.floor(l.pile[i]);
           if (prevY < surface && f.y >= surface && Math.random() < LEDGE_CATCH) {
-            if (l.pile[i] < LEDGE_MAX) l.pile[i] += f.big ? 0.5 : 0.25;
+            if (l.pile[i] < LEDGE_MAX) l.pile[i] += f.big ? 1.5 : 1; // fast: visible in ~1 min
             landed = true;
             break;
           }
