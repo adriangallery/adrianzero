@@ -192,6 +192,7 @@ export const routes: RouteObject[] = [
   // AZombie builder + free mint (27-oct-2026). Replaces the old /shooter.
   { path: '/zombie', element: <ZombieModule /> },
   { path: '/xmas26', element: <Xmas26Module /> },
+  { path: '/xmas', element: <Navigate to="/xmas26" replace /> },
 
   // ─── Link-only (not in menu) ─────────────────────────────────────────────
   { path: '/gumball', element: <GumballModule /> },
