@@ -142,8 +142,17 @@ export function Xmas26Module() {
       {/* ---------- hero ---------- */}
       <header className="x26-hero">
         <p className="x26-kicker">$ZERO presents</p>
-        <h1 className="x26-title">
-          X-MAS <span className="x26-title-26">26</span>
+        {/* each glyph is a snow ledge: PixelSnow piles flakes on top of it */}
+        <h1 className="x26-title" aria-label="X-MAS 26">
+          <span aria-hidden="true">
+            <span data-snow-ledge>X</span>-<span data-snow-ledge>M</span>
+            <span data-snow-ledge>A</span>
+            <span data-snow-ledge>S</span>{' '}
+            <span className="x26-title-26">
+              <span data-snow-ledge data-snow-tilt="-4">2</span>
+              <span data-snow-ledge data-snow-tilt="-4">6</span>
+            </span>
+          </span>
         </h1>
         <p className="x26-sub">HOME ALONE EDITION</p>
         <p className="x26-lede">
