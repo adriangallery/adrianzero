@@ -17,6 +17,9 @@
     linear-gradient(to bottom, var(--x26-night), var(--x26-night-2) 70%, #1d2457);
   color: var(--x26-snow);
   font-family: var(--font-ui);
+  /* Pixelify Sans draws «fi» as a broken ligature («fine» → «Ane») */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0;
   padding-bottom: 56px; /* room for the snow pile */
 }
 
@@ -276,11 +279,11 @@
   display: inline-block;
   margin-top: 12px;
   font-family: var(--font-display);
-  font-size: clamp(26px, 8vw, 72px);
+  font-size: clamp(18px, 6.4vw, 72px);
   line-height: 1.1;
   color: var(--x26-gold);
   text-shadow: 4px 4px 0 var(--x26-red-d);
-  word-break: break-word;
+  white-space: nowrap;
 }
 .x26-artby-name:hover { color: var(--x26-snow); }
 .x26-artby-post { margin-top: 12px; font-size: 18px; color: var(--x26-snow); }
