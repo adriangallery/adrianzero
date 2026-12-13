@@ -9,7 +9,7 @@ import styles from './LostSelectors.module.css';
 
 export function LostSelectors() {
   const { selectedWeeks, selectedYear, setSelectedWeeks, setSelectedYear } = useLostStore();
-  const { events } = useEventFiltering();
+  const { events, years } = useEventFiltering();
 
   return (
     <div className="mb-8 space-y-6">
@@ -38,26 +38,19 @@ export function LostSelectors() {
 
       {/* Year Buttons */}
       <div className="flex flex-wrap gap-3">
-        <button
-          onClick={() => setSelectedYear('2025')}
-          className={`rounded-lg border px-6 py-3 font-medium transition-all ${
-            selectedYear === '2025'
-              ? 'border-acc bg-acc text-acc-fg'
-              : 'border-line bg-panel text-fg hover:border-acc'
-          }`}
-        >
-          2025
-        </button>
-        <button
-          onClick={() => setSelectedYear('2026')}
-          className={`rounded-lg border px-6 py-3 font-medium transition-all ${
-            selectedYear === '2026'
-              ? 'border-acc bg-acc text-acc-fg'
-              : 'border-line bg-panel text-fg hover:border-acc'
-          }`}
-        >
-          2026
-        </button>
+        {years.map((year) => (
+          <button
+            key={year}
+            onClick={() => setSelectedYear(year)}
+            className={`rounded-lg border px-6 py-3 font-medium transition-all ${
+              selectedYear === year
+                ? 'border-acc bg-acc text-acc-fg'
+                : 'border-line bg-panel text-fg hover:border-acc'
+            }`}
+          >
+            {year}
+          </button>
+        ))}
         <button
           onClick={() => setSelectedYear('all')}
           className={`rounded-lg border px-6 py-3 font-medium transition-all ${
