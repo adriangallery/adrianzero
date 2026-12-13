@@ -44,4 +44,5 @@ export interface LostData {
   weeks: Week[];
 }
 
-export type YearOption = 'all' | '2025' | '2026' | null;
+/** 'all', a year such as '2026', or null for the weeks slider. */
+export type YearOption = 'all' | string | null;

@@ -9,43 +9,22 @@ import type { Event } from '../types/lost.types';
 
 export function useEventFiltering() {
   const { selectedWeeks, selectedYear } = useLostStore();
-  const { data2025, data2026, isLoading } = useLostData();
+  const { weeks, years, isLoading } = useLostData();
 
   const events = useMemo(() => {
-    if (isLoading || (!data2025 && !data2026)) {
-      return [];
-    }
+    if (isLoading || weeks.length === 0) return [];
 
-    const allEvents: Event[] = [];
-
-    // Year view: collect all events from selected year(s)
+    // Year view: all events of the selected year (or every year), oldest first
     if (selectedYear) {
-      if (selectedYear === 'all' || selectedYear === '2025') {
-        data2025?.weeks.forEach((week) => {
-          allEvents.push(...week.events);
-        });
-      }
-      if (selectedYear === 'all' || selectedYear === '2026') {
-        data2026?.weeks.forEach((week) => {
-          allEvents.push(...week.events);
-        });
-      }
-      return allEvents;
+      return weeks
+        .filter((w) => selectedYear === 'all' || w.year === selectedYear)
+        .flatMap((w) => w.events);
     }
 
-    // Week view: collect events from most recent N weeks across both years
-    const allWeeks = [
-      ...(data2025?.weeks || []).map((w) => ({ ...w, year: 2025 })),
-      ...(data2026?.weeks || []).map((w) => ({ ...w, year: 2026 })),
-    ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    // Week view: events from the most recent N weeks, newest first
+    const recent = [...weeks].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, selectedWeeks);
+    return recent.flatMap((w): Event[] => w.events);
+  }, [weeks, selectedWeeks, selectedYear, isLoading]);
 
-    const recentWeeks = allWeeks.slice(0, selectedWeeks);
-    recentWeeks.forEach((week) => {
-      allEvents.push(...week.events);
-    });
-
-    return allEvents;
-  }, [data2025, data2026, selectedWeeks, selectedYear, isLoading]);
-
-  return { events, isLoading };
+  return { events, years, isLoading };
 }
