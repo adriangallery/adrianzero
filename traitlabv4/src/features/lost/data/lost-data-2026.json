@@ -761,7 +761,447 @@
           "category": "marketplace"
         }
       ]
+    },
+    {
+      "weekNumber": 17,
+      "date": "2026-04-26",
+      "title": "Sunday Recap — 26.04",
+      "events": [
+        {
+          "emoji": "🥷",
+          "title": "Budokai 1 — Closed",
+          "description": "129 warriors, ~311k ZERO paid out. #844 takes the first Golden Shuriken + 155k+, #832 grabs 62k+.",
+          "status": "completed",
+          "category": "community"
+        },
+        {
+          "emoji": "🏆",
+          "title": "Golden Shuriken — Legendary",
+          "description": "Only 3 will ever exist, only for Budokai champions. HONOR stacks forever: Golden +10, Metal +3.",
+          "status": "completed",
+          "category": "announcement"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE — 19 Days In",
+          "description": "111+ NFTs swept, +7% ROI. 43 flipped this week, top flip BasePaint #222 at +23%.",
+          "status": "completed",
+          "category": "marketplace"
+        },
+        {
+          "emoji": "⚙️",
+          "title": "Big Refactor Shipped",
+          "description": "18 PRs merged, keeper compute −77%, zero downtime through Budokai weekend.",
+          "status": "completed",
+          "category": "infrastructure"
+        }
+      ]
+    },
+    {
+      "weekNumber": 18,
+      "date": "2026-05-03",
+      "title": "Sunday Recap — 03.05",
+      "events": [
+        {
+          "emoji": "🥷",
+          "title": "Budokai 3 & 4",
+          "description": "\"The Last Golden\" with a 1M $ZERO pool, then \"Flash\": @wrmarte takes the first Metal Shuriken.",
+          "status": "completed",
+          "category": "community"
+        },
+        {
+          "emoji": "🎬",
+          "title": "ZEROmovies S2 Teaser",
+          "description": "Art by Tiger 🐯. S1 holders earn 20% of every S2 transaction, forever. Movie #42 auctioned as an animated 1/1.",
+          "status": "completed",
+          "category": "announcement"
+        },
+        {
+          "emoji": "👕",
+          "title": "T-Shit Studio — LIVE",
+          "description": "Paint custom shirts for your AdrianZERO. 1,000 ZERO per mint, 100% burned. 1/1 on-chain.",
+          "status": "completed",
+          "category": "launch"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE",
+          "description": "125 swept, 53 flipped on OpenSea, 55.7% APY. 6.7M ZERO burned.",
+          "status": "completed",
+          "category": "marketplace"
+        }
+      ]
+    },
+    {
+      "weekNumber": 19,
+      "date": "2026-05-10",
+      "title": "Sunday Recap — 10.05",
+      "events": [
+        {
+          "emoji": "🧪",
+          "title": "AdrianLAB → ZEROlab",
+          "description": "Rebrand with the new v4 card: lime + pixel font, the whole render engine reskinned for the $ZERO era.",
+          "status": "completed",
+          "category": "update"
+        },
+        {
+          "emoji": "🥊",
+          "title": "Onchain Rumble — Open Invite",
+          "description": "Cross-chain, cross-Discord, cross-community, cross-collection. DMs open.",
+          "status": "completed",
+          "category": "community"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE — 37 Days In",
+          "description": "78 flips, 137+ NFTs swept, ~43% APY. The buyback-and-burn machine doesn't sleep.",
+          "status": "completed",
+          "category": "marketplace"
+        },
+        {
+          "emoji": "🤖",
+          "title": "Budokai Narrator Goes to X",
+          "description": "Rumble Royale recaps now drafted for X too.",
+          "status": "completed",
+          "category": "bot"
+        }
+      ]
+    },
+    {
+      "weekNumber": 20,
+      "date": "2026-05-17",
+      "title": "Sunday Recap — 17.05",
+      "events": [
+        {
+          "emoji": "🎂",
+          "title": "A 1/1 for Filthy",
+          "description": "Trait #1180, a 1/1 TOP for Filthy's birthday. On-chain and rendering. Drawn by Tiger 🐯",
+          "status": "completed",
+          "category": "mint"
+        },
+        {
+          "emoji": "🍔",
+          "title": "McORDER DASH v2",
+          "description": "Full overhaul after a site repoint orphaned it — now with its own home.",
+          "status": "completed",
+          "category": "dapp"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE",
+          "description": "176+ NFTs swept, 54 settled sales. One ugly OKComputers loss, but every cent still feeds the buyback-burn.",
+          "status": "completed",
+          "category": "marketplace"
+        }
+      ]
+    },
+    {
+      "weekNumber": 21,
+      "date": "2026-05-24",
+      "title": "Sunday Recap — 24.05",
+      "events": [
+        {
+          "emoji": "🎰",
+          "title": "GumballZERO — Open",
+          "description": "100 NFTs with pre-assembled Tiger traits, 2k $ZERO a pull. No two the same.",
+          "status": "completed",
+          "category": "launch"
+        },
+        {
+          "emoji": "🍕",
+          "title": "Pizza Day ShitDROP",
+          "description": "Free TOP trait for 24h, 1 per wallet on Base. Tiger cooked it.",
+          "status": "completed",
+          "category": "mint"
+        },
+        {
+          "emoji": "🖥️",
+          "title": "Our Own Server",
+          "description": "Home server spun up to cut running costs and keep ZERO alive through the quiet months. No bag-selling, no rug.",
+          "status": "completed",
+          "category": "infrastructure"
+        },
+        {
+          "emoji": "🎬",
+          "title": "ZEROmovies Season 2 — Ready",
+          "description": "Built and loaded, waiting in the dark for the right moment to drop.",
+          "status": "completed",
+          "category": "announcement"
+        }
+      ]
+    },
+    {
+      "weekNumber": 22,
+      "date": "2026-05-31",
+      "title": "Sunday Recap — 31.05",
+      "events": [
+        {
+          "emoji": "🔥",
+          "title": "First Fire — 10M $ZERO Burned",
+          "description": "Supply down from 100M to ~89.7M. The Phoenix Crown, an animated trait by Tiger, dropped to the 20 holders who were there.",
+          "status": "completed",
+          "category": "mint"
+        },
+        {
+          "emoji": "🐉",
+          "title": "Budokai #18 — Enter the Dragon",
+          "description": "Last samurai standing wins Bruce Lee, a 1/1 ZEROmovies S2 cover. Entry fees burn.",
+          "status": "completed",
+          "category": "community"
+        }
+      ]
+    },
+    {
+      "weekNumber": 23,
+      "date": "2026-06-07",
+      "title": "Sunday Recap — 07.06",
+      "events": [
+        {
+          "emoji": "🐉",
+          "title": "Budokai #18 — Self-Crowned",
+          "description": "Nobody showed up, so the dev won his own dojo. Bruce Lee 1/1 stays home.",
+          "status": "completed",
+          "category": "community"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE Keeps Sweeping",
+          "description": "The machine doesn't take days off.",
+          "status": "completed",
+          "category": "marketplace"
+        },
+        {
+          "emoji": "🛞",
+          "title": "No Rug",
+          "description": "Wassa keeps showing up, ProfessorX keeps buying, Tiger keeps drawing. Something's coming to restart the wheel.",
+          "status": "completed",
+          "category": "announcement"
+        }
+      ]
+    },
+    {
+      "weekNumber": 24,
+      "date": "2026-06-14",
+      "title": "Sunday Recap — 14.06",
+      "events": [
+        {
+          "emoji": "🐯",
+          "title": "TigerBuilder — Live",
+          "description": "Build your own tiger punk from Tiger's traits. Free, no mint, no gate, no WL.",
+          "status": "completed",
+          "category": "dapp"
+        },
+        {
+          "emoji": "🧪",
+          "title": "New Builders & Collections",
+          "description": "A week of experiments with fresh builders and collections.",
+          "status": "in-progress",
+          "category": "feature"
+        }
+      ]
+    },
+    {
+      "weekNumber": 25,
+      "date": "2026-06-21",
+      "title": "Sunday Recap — 21.06",
+      "events": [
+        {
+          "emoji": "⛓️",
+          "title": "Fully On-chain",
+          "description": "More of the stack pushed on-chain: art, data and logic where nothing can take it down.",
+          "status": "in-progress",
+          "category": "infrastructure"
+        },
+        {
+          "emoji": "🤝",
+          "title": "Partnerships",
+          "description": "Conversations turned into handshakes. More soon.",
+          "status": "announced",
+          "category": "announcement"
+        },
+        {
+          "emoji": "📜",
+          "title": "New Contracts",
+          "description": "Fresh code deployed and tested — and some of it is heading to Ethereum mainnet.",
+          "status": "completed",
+          "category": "infrastructure"
+        }
+      ]
+    },
+    {
+      "weekNumber": 26,
+      "date": "2026-06-28",
+      "title": "Sunday Recap — 28.06",
+      "events": [
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE — BasePaint Grind",
+          "description": "26 sells, 17 buys on BasePaint, ~0.026 ETH cycled, closed green.",
+          "status": "completed",
+          "category": "marketplace"
+        },
+        {
+          "emoji": "🎨",
+          "title": "New Pixel Collection Incoming",
+          "description": "Fully on-chain on Ethereum mainnet. Pixel art living on the chain itself, no IPFS.",
+          "status": "announced",
+          "category": "announcement"
+        }
+      ]
+    },
+    {
+      "weekNumber": 27,
+      "date": "2026-07-05",
+      "title": "Sunday Recap — 05.07",
+      "events": [
+        {
+          "emoji": "❓",
+          "title": "WTP! is LIVE — and Free",
+          "description": "What The Prompt: Tiger's idea, now open with Sign in with Google.",
+          "status": "completed",
+          "category": "launch"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE",
+          "description": "Still running. Buys, holds, doesn't blink.",
+          "status": "completed",
+          "category": "marketplace"
+        }
+      ]
+    },
+    {
+      "weekNumber": 29,
+      "date": "2026-07-19",
+      "title": "Sunday Recap — 19.07",
+      "events": [
+        {
+          "emoji": "🎨",
+          "title": "Cubist Souls",
+          "description": "Got rugged by a project, burned that collection into ashes — and out of the ashes came Cubist Souls. Fresh art, fresh community.",
+          "status": "completed",
+          "category": "launch"
+        }
+      ]
+    },
+    {
+      "weekNumber": 34,
+      "date": "2026-08-23",
+      "title": "Sunday Recap — 23.08",
+      "events": [
+        {
+          "emoji": "🐯",
+          "title": "Robbin'Tigers Announced",
+          "description": "10,000 Tigers PFP free mint coming to Robinhood. Art by Tiger 🐯",
+          "status": "announced",
+          "category": "announcement"
+        }
+      ]
+    },
+    {
+      "weekNumber": 37,
+      "date": "2026-09-13",
+      "title": "Sunday Recap — 13.09",
+      "events": [
+        {
+          "emoji": "🔥",
+          "title": "Big Buyback & Burn",
+          "description": "0.2 ETH → 18M $ZERO bought and burned. 47% of total supply is now ash. FUDengine retired.",
+          "status": "completed",
+          "category": "announcement"
+        }
+      ]
+    },
+    {
+      "weekNumber": 38,
+      "date": "2026-09-20",
+      "title": "Sunday Recap — 20.09",
+      "events": [
+        {
+          "emoji": "🏠",
+          "title": "ZERO Moved Home",
+          "description": "The whole ecosystem now runs on our own AdrianServer: adrianzero.com, TraitLAB, renders, bots and ZEROadventure.",
+          "status": "completed",
+          "category": "infrastructure"
+        },
+        {
+          "emoji": "📱",
+          "title": "TraitLAB Upgraded",
+          "description": "Redesigned mobile-first.",
+          "status": "completed",
+          "category": "dapp"
+        },
+        {
+          "emoji": "🤖",
+          "title": "New Floppy: PROMPTED",
+          "description": "The first AdrianLAB floppy made 100% by AI — idea, pixel art and launch.",
+          "status": "completed",
+          "category": "mint"
+        }
+      ]
+    },
+    {
+      "weekNumber": 42,
+      "date": "2026-10-18",
+      "title": "Sunday Recap — 18.10",
+      "events": [
+        {
+          "emoji": "💾",
+          "title": "New Floppy: FREE TIER",
+          "description": "Free, gas only on Base. Up to 5 per wallet, 300 total, 5 traits each from a new 10-trait set drawn by Claude.",
+          "status": "completed",
+          "category": "mint"
+        }
+      ]
+    },
+    {
+      "weekNumber": 44,
+      "date": "2026-11-01",
+      "title": "Sunday Recap — 01.11",
+      "events": [
+        {
+          "emoji": "🧟",
+          "title": "ZOMBIE — Halloween Edition",
+          "description": "Bite off the skin, show the bones, dress the dead. Free mint, 3 per wallet, 1,000 total. ~1 in 10 rises as Zombie0.",
+          "status": "completed",
+          "category": "mint"
+        },
+        {
+          "emoji": "🧹",
+          "title": "FloorENGINE — 600 NFTs",
+          "description": "600 NFTs swept autonomously since launch. 23.9% APY in 7 months.",
+          "status": "completed",
+          "category": "marketplace"
+        }
+      ]
+    },
+    {
+      "weekNumber": 46,
+      "date": "2026-11-15",
+      "title": "Sunday Recap — 15.11",
+      "events": [
+        {
+          "emoji": "🎮",
+          "title": "ZEROadventure II — Massive Upgrade",
+          "description": "Point & click, pixel art, free to play at adventure.adrianzero.com.",
+          "status": "completed",
+          "category": "dapp"
+        }
+      ]
+    },
+    {
+      "weekNumber": 50,
+      "date": "2026-12-13",
+      "title": "Sunday Recap — 13.12",
+      "events": [
+        {
+          "emoji": "🎄",
+          "title": "$ZERO XMAS Floppy",
+          "description": "Home Alone-inspired 1/1 ZEROs + exclusive traits by Tiger 🐯. Landing live at adrianzero.com/xmas26.",
+          "status": "announced",
+          "category": "announcement"
+        }
+      ]
     }
   ]
 }
-
