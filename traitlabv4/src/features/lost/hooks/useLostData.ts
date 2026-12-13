@@ -15,8 +15,10 @@ export type YearWeek = Week & { year: string };
 
 const LIVE_URL = '/api/timeline';
 
-function withYear(weeks: Week[]): YearWeek[] {
-  return weeks.map((w) => ({ ...w, year: w.date.slice(0, 4) }));
+// Static weeks keep the year of their file (lost-data-2025.json holds weeks
+// dated 2024 but has always been shown as «2025»); live weeks use their date.
+function withYear(weeks: Week[], year?: string): YearWeek[] {
+  return weeks.map((w) => ({ ...w, year: year ?? w.date.slice(0, 4) }));
 }
 
 export function useLostData() {
@@ -32,7 +34,7 @@ export function useLostData() {
         if (cancelled) return;
         const d25 = (data25.default || data25) as LostData;
         const d26 = (data26.default || data26) as LostData;
-        setStaticWeeks(withYear([...d25.weeks, ...d26.weeks]));
+        setStaticWeeks([...withYear(d25.weeks, '2025'), ...withYear(d26.weeks, '2026')]);
       })
       .catch((error) => console.error('Error loading LOST data:', error))
       .finally(() => !cancelled && setIsLoading(false));
