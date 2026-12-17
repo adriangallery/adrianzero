@@ -33,3 +33,17 @@ export function formatTokenAmount(amount: bigint, decimals = 18): string {
 export function formatPrice(price: bigint | undefined | null): string {
   return isPriceConfigured(price) ? formatTokenAmount(price) : '—';
 }
+
+/** Ventana de venta del ShopFacet: antes de startTime o después de endTime la compra revierte. */
+export type SaleWindow = 'upcoming' | 'open' | 'ended';
+export function saleWindow(item: { startTime: number; endTime: number }, nowSec = Math.floor(Date.now() / 1000)): SaleWindow {
+  if (item.startTime > 0 && nowSec < item.startTime) return 'upcoming';
+  if (item.endTime > 0 && nowSec >= item.endTime) return 'ended';
+  return 'open';
+}
+export function opensLabel(item: { startTime: number }): string {
+  const d = new Date(item.startTime * 1000);
+  return `Opens ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+}
+/** Supply «sin tope» (createAsset con 1e6 o más) → no enseñar «1000000 of 1000000 left». */
+export const UNLIMITED_SUPPLY = 1_000_000;

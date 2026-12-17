@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
 import { Badge } from '@/ui';
 import type { ShopItem } from '../hooks/useShopItems';
 import { getFallbackImageUrl } from '../hooks/useShopItems';
-import { formatPrice, isPriceConfigured } from '../lib/format';
+import { formatPrice, isPriceConfigured, saleWindow, opensLabel, UNLIMITED_SUPPLY } from '../lib/format';
 
 export { isPriceConfigured } from '../lib/format';
 
@@ -20,7 +20,9 @@ interface ShopItemCardProps {
 
 export function ShopItemCard({ item, onSelect }: ShopItemCardProps) {
   const remaining = Math.max(0, item.quantityAvailable - item.sold);
-  const isSoldOut = item.isSoldOut || remaining <= 0;
+  const win = saleWindow(item);
+  const isSoldOut = item.isSoldOut || remaining <= 0 || win === 'ended';
+  const upcoming = !isSoldOut && win === 'upcoming';
   const hasFree = item.freeRemaining > 0;
   const zero = isPriceConfigured(item.priceZero);
   const adrian = isPriceConfigured(item.priceAdrian);
@@ -32,10 +34,10 @@ export function ShopItemCard({ item, onSelect }: ShopItemCardProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       onClick={() => onSelect(item)}
-      disabled={isSoldOut}
-      aria-label={`${item.name}, ${isSoldOut ? 'sold out' : freeOnly ? 'free' : `${formatPrice(zero ? item.priceZero : item.priceAdrian)} ${zero ? 'ZERO' : 'ADRIAN'}`}`}
+      disabled={isSoldOut || upcoming}
+      aria-label={`${item.name}, ${upcoming ? opensLabel(item) : isSoldOut ? 'sold out' : freeOnly ? 'free' : `${formatPrice(zero ? item.priceZero : item.priceAdrian)} ${zero ? 'ZERO' : 'ADRIAN'}`}`}
       className={`relative flex flex-col overflow-hidden rounded-[12px] border-2 border-line bg-panel text-left transition-colors hover:border-mute disabled:cursor-default ${
-        isSoldOut ? 'opacity-60' : ''
+        isSoldOut || upcoming ? 'opacity-60' : ''
       }`}
     >
       {/* Imagen — bg-line (F3.6) para que el arte oscuro no desaparezca */}
@@ -55,6 +57,13 @@ export function ShopItemCard({ item, onSelect }: ShopItemCardProps) {
             <Gift className="h-3 w-3" />
             {item.freeRemaining} FREE
           </Badge>
+        ) : null}
+        {upcoming ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-bg/70">
+            <div className="w-full bg-line py-2 text-center">
+              <span className="font-ui text-xs font-bold uppercase tracking-widest text-fg">{opensLabel(item)}</span>
+            </div>
+          </div>
         ) : null}
         {isSoldOut ? (
           <div className="absolute inset-0 flex items-center justify-center bg-bg/80">
@@ -83,7 +92,7 @@ export function ShopItemCard({ item, onSelect }: ShopItemCardProps) {
           <p className="text-[12px] italic text-mute">Not for sale</p>
         )}
         <p className="text-[11px] text-mute">
-          {isSoldOut ? 'Sold out' : item.quantityAvailable > 0 ? `${remaining} of ${item.quantityAvailable} left` : `${remaining} left`}
+          {isSoldOut ? 'Sold out' : upcoming ? opensLabel(item) : item.quantityAvailable >= UNLIMITED_SUPPLY ? 'No supply cap' : item.quantityAvailable > 0 ? `${remaining} of ${item.quantityAvailable} left` : `${remaining} left`}
         </p>
       </div>
     </motion.button>

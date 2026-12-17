@@ -21,7 +21,7 @@ import { getFallbackImageUrl } from '../hooks/useShopItems';
 import { useTokenBalance } from '../hooks/useTokenBalance';
 import { useTokenApproval } from '../hooks/useTokenApproval';
 import { useShopPurchase } from '../hooks/useShopPurchase';
-import { formatTokenAmount, isPriceConfigured } from '../lib/format';
+import { formatTokenAmount, isPriceConfigured, saleWindow, opensLabel, UNLIMITED_SUPPLY } from '../lib/format';
 import type { PaymentToken } from '../types';
 
 export interface PurchaseSheetProps {
@@ -43,6 +43,7 @@ type Step = 'idle' | 'approving' | 'buying' | 'done';
 function stockLine(item: ShopItem): string {
   const remaining = Math.max(0, item.quantityAvailable - item.sold);
   if (item.isSoldOut || remaining === 0) return 'Sold out';
+  if (item.quantityAvailable >= UNLIMITED_SUPPLY) return 'No supply cap';
   if (item.quantityAvailable > 0) return `${remaining} of ${item.quantityAvailable} left`;
   return `${remaining} left`;
 }
@@ -134,13 +135,15 @@ export function PurchaseSheet({ item, open, onOpenChange, onPurchased, initialQt
 
   const busy = step === 'approving' || step === 'buying';
   const ctaLabel = useMemo(() => {
+    if (item && saleWindow(item) === 'upcoming') return opensLabel(item);
+    if (item && saleWindow(item) === 'ended') return 'Sale ended';
     if (!isConnected) return 'Connect wallet';
     if (step === 'approving') return approval.isApproving ? 'Approve in your wallet… (1/2)' : 'Approving ZERO… (1/2)';
     if (step === 'buying') return purchase.isPending ? `Confirm in your wallet… (${signatures}/${signatures})` : 'Buying…';
     if (freeOnly && !hasFree) return 'All your free ones are claimed';
     if (useFree) return `Claim ${qty} free`;
     return `Buy ${qty} · ${formatTokenAmount(total)} ${symbol}`;
-  }, [isConnected, step, approval.isApproving, purchase.isPending, useFree, freeOnly, hasFree, qty, total, symbol, signatures]);
+  }, [item, isConnected, step, approval.isApproving, purchase.isPending, useFree, freeOnly, hasFree, qty, total, symbol, signatures]);
 
   const handleBuy = () => {
     if (!item) return;
@@ -294,7 +297,7 @@ export function PurchaseSheet({ item, open, onOpenChange, onPurchased, initialQt
                 size="lg"
                 full
                 loading={busy}
-                disabled={busy || item.isSoldOut || (isConnected && short > 0n) || (!useFree && !isPriceConfigured(price))}
+                disabled={busy || item.isSoldOut || saleWindow(item) !== 'open' || (isConnected && short > 0n) || (!useFree && !isPriceConfigured(price))}
                 onClick={handleBuy}
                 trailing={!busy && isConnected ? `${signatures} signature${signatures === 1 ? '' : 's'} · Base` : undefined}
               >
