@@ -272,7 +272,7 @@ export function Xmas26Module() {
         {/* ---------- traits ---------- */}
         <section aria-labelledby="x26-traits">
           <h2 id="x26-traits" className="x26-h2 x26-center">What&apos;s in the floppy</h2>
-          <p className="x26-p x26-center">New exclusive traits by Tiger + a few X-MAS 25 classics back from the attic. Tiger is wrapping the new ones: floppies open as soon as they land.</p>
+          <p className="x26-p x26-center">15 new Home Alone traits by Tiger + 4 X-MAS 25 classics back from the attic. 3 random traits in every floppy.</p>
           <div className="x26-traits">
             {XMAS26_TRAITS.map((t, i) => (
               <div key={i} className={`x26-trait ${t.id ? '' : 'x26-card-mystery'}`}>
