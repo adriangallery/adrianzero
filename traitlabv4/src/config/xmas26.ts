@@ -71,4 +71,7 @@ export const XMAS26_TRAITS: Xmas26Trait[] = [
   { id: 1135, name: 'Festive Snot', note: 'X-MAS 25 throwback' },
 ];
 
+/** Los que enseña la landing: 4 nuevos + 4 viejos (Adrián, 17-dic); el resto es sorpresa al abrir. */
+export const XMAS26_TRAITS_SHOWN = [1222, 1231, 1230, 1225, 1126, 1148, 1162, 1135];
+
 export const traitImage = (id: number) => `https://lab.adrianzero.com/labimages/${id}.svg`;

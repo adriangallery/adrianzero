@@ -22,6 +22,7 @@ import {
   XMAS26_PRICE_ZERO,
   XMAS26_START,
   XMAS26_TRAITS,
+  XMAS26_TRAITS_SHOWN,
   traitImage,
 } from '@/config/xmas26';
 import { useShopItem } from '@/features/shop/hooks/useShopItems';
@@ -274,7 +275,7 @@ export function Xmas26Module() {
           <h2 id="x26-traits" className="x26-h2 x26-center">What&apos;s in the floppy</h2>
           <p className="x26-p x26-center">15 new Home Alone traits by Tiger + 4 X-MAS 25 classics back from the attic. 3 random traits in every floppy.</p>
           <div className="x26-traits">
-            {XMAS26_TRAITS.map((t, i) => (
+            {XMAS26_TRAITS.filter((t) => t.id !== null && XMAS26_TRAITS_SHOWN.includes(t.id)).map((t, i) => (
               <div key={i} className={`x26-trait ${t.id ? '' : 'x26-card-mystery'}`}>
                 {t.id ? (
                   <img src={traitImage(t.id)} alt={t.name} className="x26-pixel" loading="lazy" width={120} height={120} />
