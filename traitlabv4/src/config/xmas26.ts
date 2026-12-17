@@ -24,12 +24,13 @@ export interface OneOfOne {
   caption: string;
 }
 
-/** Home Alone 1:1 ZEROs by HalfxTiger, raffled among minters. Add cards as Tiger delivers them. */
+/** Home Alone 1:1 ZEROs by HalfxTiger (final, 17-dic), raffled among minters. Order = prize order (winner 1 gets the first). */
 export const ONE_OF_ONES: OneOfOne[] = [
-  { name: 'MARV', image: '/xmas26/oneofone-1.png', caption: 'Took an iron to the face. Came back for more.' },
-  { name: 'HARRY', image: '/xmas26/oneofone-2.png', caption: 'Hat on fire. Gold tooth intact.' },
-  { name: null, image: null, caption: 'Tiger is still cooking this one.' },
-  { name: null, image: null, caption: 'Someone is in the house…' },
+  { name: 'KEVIN', image: '/xmas26/oneofone-kevin.gif', caption: 'Aftershave. Hands on cheeks. Full scream.' },
+  { name: 'MARV', image: '/xmas26/oneofone-marv.gif', caption: 'Took an iron to the face. Came back for more.' },
+  { name: 'HARRY', image: '/xmas26/oneofone-harry.gif', caption: 'Hat on fire. Gold tooth intact.' },
+  { name: 'MOM', image: '/xmas26/oneofone-mom.gif', caption: 'Halfway to Paris. Just counted the kids.' },
+  { name: 'THE FURNACE', image: '/xmas26/oneofone-zero.gif', caption: 'Something lives in the basement. It is ZERO.' },
 ];
 
 export interface Xmas26Trait {

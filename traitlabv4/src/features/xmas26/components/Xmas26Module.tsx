@@ -236,13 +236,13 @@ export function Xmas26Module() {
         {/* ---------- 1:1 showcase ---------- */}
         <section aria-labelledby="x26-11">
           <h2 id="x26-11" className="x26-h2 x26-center">The 1:1 ZEROs · raffled among minters</h2>
-          <p className="x26-p x26-center">Home Alone-inspired, one of one, on the ZERO contract. More may sneak in before Christmas.</p>
+          <p className="x26-p x26-center">Five Home Alone 1:1s, on the ZERO contract. Five winners, one each.</p>
           <div className="x26-shelf">
             {ONE_OF_ONES.map((o, i) => (
               <figure key={i} className={`x26-card ${o.image ? '' : 'x26-card-mystery'}`}>
                 <div className="x26-card-art">
                   {o.image ? (
-                    <img src={o.image} alt={`${o.name} — 1 of 1 by HalfxTiger`} className="x26-pixel" loading="lazy" width={444} height={444} />
+                    <img src={o.image} alt={`${o.name} — 1 of 1 by HalfxTiger`} className="x26-pixel" loading="lazy" width={500} height={500} />
                   ) : (
                     <span className="x26-qq" aria-label="Not revealed yet">???</span>
                   )}
@@ -271,7 +271,7 @@ export function Xmas26Module() {
         {/* ---------- traits ---------- */}
         <section aria-labelledby="x26-traits">
           <h2 id="x26-traits" className="x26-h2 x26-center">What&apos;s in the floppy</h2>
-          <p className="x26-p x26-center">New exclusive traits by Tiger + a few X-MAS 25 classics back from the attic.</p>
+          <p className="x26-p x26-center">New exclusive traits by Tiger + a few X-MAS 25 classics back from the attic. Tiger is wrapping the new ones: floppies open as soon as they land.</p>
           <div className="x26-traits">
             {XMAS26_TRAITS.map((t, i) => (
               <div key={i} className={`x26-trait ${t.id ? '' : 'x26-card-mystery'}`}>
