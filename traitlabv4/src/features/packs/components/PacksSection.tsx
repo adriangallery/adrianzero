@@ -19,7 +19,6 @@ import { usePackCatalog } from '../data/usePackCatalog';
 import type { OwnedPack } from '../data/types';
 import { packDisplay, PACK_IMAGE_FALLBACK, type PackDisplay } from '../lib/packDisplay';
 import { PackOpenSheet } from './PackOpenSheet';
-import { XMAS26_FLOPPY_ID } from '@/config/xmas26';
 
 /** Abrible salvo que el registro haya confirmado que ningún contrato lo tiene configurado. */
 function canOpen(p: OwnedPack): boolean {
@@ -115,7 +114,7 @@ export function PacksSection({ embedded = false }: { embedded?: boolean }) {
                 <p className="font-ui text-[14px] font-bold text-fg truncate">{display.name}</p>
                 <p className="text-[12px] text-mute">
                   ×{pack.balance.toString()}
-                  {canOpen(pack) ? '' : pack.packId === BigInt(XMAS26_FLOPPY_ID) ? ' · opens when the new traits land' : ' · not openable yet'}
+                  {canOpen(pack) ? '' : ' · not openable yet'}
                 </p>
               </div>
               <Button
