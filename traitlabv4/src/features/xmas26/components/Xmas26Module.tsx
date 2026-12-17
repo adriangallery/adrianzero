@@ -15,6 +15,7 @@ import { useConnectModal } from '@rainbow-me/rainbowkit';
 import {
   HALFXTIGER_URL,
   ONE_OF_ONES,
+  MYSTERY_CAPTIONS,
   XMAS26_END,
   XMAS26_FLOPPY_ID,
   XMAS26_FREE_PER_WALLET,
@@ -236,9 +237,9 @@ export function Xmas26Module() {
         {/* ---------- 1:1 showcase ---------- */}
         <section aria-labelledby="x26-11">
           <h2 id="x26-11" className="x26-h2 x26-center">The 1:1 ZEROs · raffled among minters</h2>
-          <p className="x26-p x26-center">Home Alone 1:1s, on the ZERO contract. One per winner.</p>
+          <p className="x26-p x26-center">Five Home Alone 1:1s, on the ZERO contract. Five winners, one each.</p>
           <div className="x26-shelf">
-            {ONE_OF_ONES.filter((o) => !o.hidden).map((o, i) => (
+            {ONE_OF_ONES.map((o, k) => (o.hidden ? { name: null, image: null, caption: MYSTERY_CAPTIONS[ONE_OF_ONES.slice(0, k).filter((x) => x.hidden).length % MYSTERY_CAPTIONS.length] } : o)).map((o, i) => (
               <figure key={i} className={`x26-card ${o.image ? '' : 'x26-card-mystery'}`}>
                 <div className="x26-card-art">
                   {o.image ? (

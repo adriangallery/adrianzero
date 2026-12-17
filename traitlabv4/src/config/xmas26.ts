@@ -22,7 +22,7 @@ export interface OneOfOne {
   name: string | null;
   image: string | null;
   caption: string;
-  /** true = kept in the raffle but not shown on the landing (Adrián, 17-dic). */
+  /** true = still in the raffle, shown as a «???» card until revealed (Adrián, 17-dic; like ZEROmovies mysteries). */
   hidden?: boolean;
 }
 
@@ -34,6 +34,9 @@ export const ONE_OF_ONES: OneOfOne[] = [
   { name: 'MOM', image: '/xmas26/oneofone-mom.gif', caption: 'Halfway to Paris. Just counted the kids.', hidden: true },
   { name: 'THE FURNACE', image: '/xmas26/oneofone-zero.gif', caption: 'Something lives in the basement. It is ZERO.', hidden: true },
 ];
+
+/** Captions for the «???» cards, in order of appearance. */
+export const MYSTERY_CAPTIONS = ['Someone is in the house…', 'Tiger is still cooking this one.', 'Not revealed yet.'];
 
 export interface Xmas26Trait {
   id: number | null;
