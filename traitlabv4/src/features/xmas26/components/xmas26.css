@@ -307,7 +307,7 @@
 .x26-shelf > .x26-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 @media (min-width: 900px) {
   .x26-shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
-  .x26-shelf > .x26-card:last-child:nth-child(odd) { grid-column: auto; width: auto; }
+  .x26-shelf > .x26-card:last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: stretch; }
 }
 .x26-card {
   margin: 0;
