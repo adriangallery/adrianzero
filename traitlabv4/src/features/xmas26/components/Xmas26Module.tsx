@@ -236,9 +236,9 @@ export function Xmas26Module() {
         {/* ---------- 1:1 showcase ---------- */}
         <section aria-labelledby="x26-11">
           <h2 id="x26-11" className="x26-h2 x26-center">The 1:1 ZEROs · raffled among minters</h2>
-          <p className="x26-p x26-center">Five Home Alone 1:1s, on the ZERO contract. Five winners, one each.</p>
+          <p className="x26-p x26-center">Home Alone 1:1s, on the ZERO contract. One per winner.</p>
           <div className="x26-shelf">
-            {ONE_OF_ONES.map((o, i) => (
+            {ONE_OF_ONES.filter((o) => !o.hidden).map((o, i) => (
               <figure key={i} className={`x26-card ${o.image ? '' : 'x26-card-mystery'}`}>
                 <div className="x26-card-art">
                   {o.image ? (

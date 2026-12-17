@@ -22,15 +22,17 @@ export interface OneOfOne {
   name: string | null;
   image: string | null;
   caption: string;
+  /** true = kept in the raffle but not shown on the landing (Adrián, 17-dic). */
+  hidden?: boolean;
 }
 
 /** Home Alone 1:1 ZEROs by HalfxTiger (final, 17-dic), raffled among minters. Order = prize order (winner 1 gets the first). */
 export const ONE_OF_ONES: OneOfOne[] = [
-  { name: 'KEVIN', image: '/xmas26/oneofone-kevin.gif', caption: 'Aftershave. Hands on cheeks. Full scream.' },
+  { name: 'KEVIN', image: '/xmas26/oneofone-kevin.gif', caption: 'Aftershave. Hands on cheeks. Full scream.', hidden: true },
   { name: 'MARV', image: '/xmas26/oneofone-marv.gif', caption: 'Took an iron to the face. Came back for more.' },
   { name: 'HARRY', image: '/xmas26/oneofone-harry.gif', caption: 'Hat on fire. Gold tooth intact.' },
-  { name: 'MOM', image: '/xmas26/oneofone-mom.gif', caption: 'Halfway to Paris. Just counted the kids.' },
-  { name: 'THE FURNACE', image: '/xmas26/oneofone-zero.gif', caption: 'Something lives in the basement. It is ZERO.' },
+  { name: 'MOM', image: '/xmas26/oneofone-mom.gif', caption: 'Halfway to Paris. Just counted the kids.', hidden: true },
+  { name: 'THE FURNACE', image: '/xmas26/oneofone-zero.gif', caption: 'Something lives in the basement. It is ZERO.', hidden: true },
 ];
 
 export interface Xmas26Trait {
